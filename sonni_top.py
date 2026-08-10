@@ -1,24 +1,24 @@
 from random import randint
 
-a = int(input("Qoida!\nSonni topish uchun faqat 3 ta imkoniyatingiz bor\nSonni top o'yini uchun 1-sonni kiriting\n>>> "))
-b = int(input("2-sonni kiriting\n>>> "))
+a = int(input("Attention!\You have 3 chances\Enter the first digit\n>>> "))
+b = int(input("Second digit\n>>> "))
 
-son = randint(a,b)
-urinish = 0
+number = randint(a,b)
+attempts = 0
 
-while urinish < 3:
-    taxmin = int(input("O'ylagan sonimni toping: "))
-    if taxmin == son:
-        print(f"To'g'ri🎉 {urinish+1} urinishda topdingiz")
+while attempts < 3:
+    guess = int(input("Guess my number: "))
+    if guess == number:
+        print(f"Correct🎉 you found it in {attempts+1} attempts")
         break
 
-    elif taxmin < son:
-        print('⬆️ Kattaroq son')
+    elif guess < number:
+        print('⬆️ Larger number')
         
     else:
-        print('⬇️ Kichikroq son')
+        print('⬇️ Smaller number')
     
-    urinish+=1
+    attempts+=1
 
 else:
-    print(f"😢 Yutqazdingiz. Sirli son: {son}")
+    print(f"😢 You lost. The secret number is {number}")
